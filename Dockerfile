@@ -16,8 +16,6 @@ COPY . .
 #  Install Iris-bot and dependencies
 RUN pip install -e .
 
-RUN chmod +x /app/docker/entrypoint.sh
-
 # The code uses relative paths that are resolved relative to bot/,
 # not relative to the project root
 WORKDIR /app/bot
