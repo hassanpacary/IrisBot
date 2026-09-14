@@ -1,0 +1,12 @@
+name: irisbot
+services:
+  irisbot:
+    build: .
+    container_name: irisbot
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Paris
+    volumes:
+      - ./.env:/app/.env:ro
+      - ./bot/data:/app/bot/data
+      - ./bot/logs:/app/bot/logs
