@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from bot.core import bot as b
 
 # --- Constants ---
-_DEALS_LIST_PATH: Path = Path("bot") / "data" / "deals_list.json"
+_DEALS_LIST_PATH: Path = Path("data") / "deals_list.json"
 
 
 async def _build_deal_embed(deal: dict) -> discord.Embed:

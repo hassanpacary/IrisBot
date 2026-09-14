@@ -2,7 +2,7 @@
     <h1>IrisBot</h1>
 </div>
 
-![Static Badge](https://img.shields.io/badge/bot_version-1.0.0-red)
+![Static Badge](https://img.shields.io/badge/bot_version-1.1.0-red)
 ![Static Badge](https://img.shields.io/badge/python%20version-3.13.13-blue)
 ![Discord.py](https://img.shields.io/badge/discord.py-2.7.1-5865F2)
 ![GitHub License](https://img.shields.io/github/license/hassanpacary/IrisBot)
@@ -24,7 +24,7 @@ can use it if you wish!
     - `bot/cogs/[cog name]/[cog name]_strings` for responses strings.
     - `bot/config` for other constantes config data (like assets path, colors or regex)
 4. Init your py venv ;
-5. Run `pip install -e ".[dependencies]"` in your console, from the root of the project ;
+5. Run `pip install -e .` in your console, from the root of the project ;
 6. Execute `main.py`
 
 ## III. Reddit Cog using ffmpeg

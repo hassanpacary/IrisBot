@@ -21,7 +21,7 @@ from bot.utils import strings_utils
 
 # --- Constants ---
 _DATA_DIR = Path("data")
-_QUERIES_DIR = _DATA_DIR / "queries"
+_QUERIES_DIR = Path("queries")
 
 
 class DatabaseManager:

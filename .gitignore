@@ -218,6 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-/bot/data/level.db
-/bot/data/color.db
-/bot/data/deals_list.json
+
+/bot/data/*
+!bot/data/.gitkeep

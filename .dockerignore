@@ -1,0 +1,27 @@
+# Git
+.git
+.github
+.idea
+.vscode
+
+# Environments
+.env
+.envrc
+
+# Misc
+*.db
+*.log
+logs/
+bot/data/deals_list.json
+
+# Artefacts Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
