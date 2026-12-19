@@ -7,9 +7,10 @@ Registers the SocialCommands cog, which handles social commands and events.
 
 # --- Standard library ---
 import logging
+import os
 
 # --- Internal ---
-from bot.cogs.social import social_commands, social_config
+from bot.cogs.social import social_commands
 
 
 async def setup(bot) -> None:
@@ -19,6 +20,6 @@ async def setup(bot) -> None:
     Args:
         bot: The Discord bot instance.
     """
-    if social_config.ACTIVE:
+    if os.getenv("SOCIAL_COG_ACTIVE"):
         await bot.add_cog(social_commands.SocialCommands(bot))
         logging.info("Social cog loaded successfully")

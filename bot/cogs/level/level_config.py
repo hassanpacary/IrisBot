@@ -5,9 +5,6 @@ Centralize the level feature configuration and commands name - description.
 © by hassanpacary
 """
 
-# Flag for register or not the entier cog into the bot's commands tree.
-ACTIVE = True
-
 # Maximum amount of XP that can be awarded to a user for each message sent.
 # Random amount: 1 to RANDOM_XP_MAX.
 RANDOM_XP_MAX = 3

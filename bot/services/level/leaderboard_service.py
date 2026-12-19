@@ -51,7 +51,7 @@ async def display_leaderboard(
         pages=pages,
         author=interaction.user,
     )
-    embed = await view.get_embed()
+    embed = await view.get_embed(ctx=interaction)
 
     await interaction.response.send_message(embed=embed, view=view)
 

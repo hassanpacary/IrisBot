@@ -8,9 +8,10 @@ and events.
 
 # --- Standard library ---
 import logging
+import os
 
 # --- Internal ---
-from bot.cogs.reddit import reddit_commands, reddit_config, reddit_listeners
+from bot.cogs.reddit import reddit_commands, reddit_listeners
 
 
 async def setup(bot) -> None:
@@ -20,7 +21,7 @@ async def setup(bot) -> None:
     Args:
         bot: The Discord bot instance.
     """
-    if reddit_config.ACTIVE:
+    if os.getenv("REDDIT_COG_ACTIVE"):
         await bot.add_cog(reddit_commands.RedditCommands(bot))
         await bot.add_cog(reddit_listeners.RedditListeners(bot))
         logging.info("Reddit cog loaded successfully")

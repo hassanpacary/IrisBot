@@ -17,7 +17,6 @@ import discord
 
 # --- Internal ---
 from bot.config import bot_config, colors_config
-from bot.cogs.core import core_strings
 from bot.cogs.guild import guild_strings
 from bot.utils import discord_utils
 
@@ -45,7 +44,7 @@ async def log_deleted_message(
         author=guild_strings.Logs.DELETED_MESSAGE,
         icon=icon,
         thumbnail_url=str(message.author.display_avatar.url),
-        footer_text=core_strings.GUILD_NAME,
+        footer_text=discord_utils.get_guild_name(message=message),
     )
 
     channel = await discord_utils.get_channel_by_ctx(
@@ -80,7 +79,7 @@ async def log_edited_message(
             (guild_strings.Logs.NEW_MESSAGE_FIELD, message_after.content),
         ],
         thumbnail_url=str(message_before.author.display_avatar.url),
-        footer_text=core_strings.GUILD_NAME,
+        footer_text=discord_utils.get_guild_name(message=message_before),
     )
 
     channel = await discord_utils.get_channel_by_ctx(

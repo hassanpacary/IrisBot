@@ -7,18 +7,19 @@ Registers the CoreListeners cog, which handles bot lifecycle events.
 
 # --- Standard library ---
 import logging
+import os
 
 # --- Internal ---
-from bot.cogs.core import core_config, core_listeners
+from bot.cogs.core import core_listeners
 
 
 async def setup(bot) -> None:
     """Loads core cogs into the bot if its ACTIVE flag is TRUE
-    in core_config.py.
+    in .env.
 
     Args:
         bot: The Discord bot instance.
     """
-    if core_config.ACTIVE:
+    if os.getenv("CORE_COG_ACTIVE"):
         await bot.add_cog(core_listeners.CoreListeners(bot))
         logging.info("Core cog loaded successfully")

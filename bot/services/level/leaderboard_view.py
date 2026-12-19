@@ -15,7 +15,6 @@ from discord.ui import View, button
 from discord.utils import MISSING
 
 # --- Internal ---
-from bot.cogs.core import core_strings
 from bot.cogs.level import level_strings
 from bot.config import colors_config
 from bot.utils import discord_utils
@@ -60,7 +59,7 @@ class LeaderboardView(View):
             return False
         return True
 
-    async def get_embed(self) -> discord.Embed:
+    async def get_embed(self, ctx: discord.Interaction) -> discord.Embed:
         """Builds the embed for the current page.
 
         Returns:
@@ -101,7 +100,7 @@ class LeaderboardView(View):
         return await discord_utils.create_discord_embed(
             color=discord.Color(int(colors_config.ORANGE, 16)),
             title=title,
-            author=core_strings.GUILD_NAME,
+            author=discord_utils.get_guild_name(message=ctx.message),
             icon=icon,
             fields=fields,
             fields_is_inline=False,
@@ -113,7 +112,7 @@ class LeaderboardView(View):
         Args:
             interaction: The button interaction that triggered the update.
         """
-        leaderboard = await self.get_embed()
+        leaderboard = await self.get_embed(ctx=interaction)
         await interaction.response.edit_message(embed=leaderboard, view=self)
 
     @button(

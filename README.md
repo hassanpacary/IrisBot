@@ -70,7 +70,7 @@ the [Black code style](https://black.readthedocs.io/en/stable/the_black_code_sty
 - **[Pylint](https://pylint.readthedocs.io/)** — static code analysis, enforces style
   rules and catches potential errors
 
-### VI. Dev Setup
+## VI. Dev Setup
 
 Install dev tools dependencies from the root of the project :
 
