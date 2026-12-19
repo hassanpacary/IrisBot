@@ -9,8 +9,15 @@ Strings with placeholders use `str.format` syntax.
 # Quoi command executed successfully.
 QUOI_RESPONSE = "feur"
 
-# Roll command executed successfully.
-ROLL_RESULT = "Laisse moi réfléchir ... {result} !"
+
+class Roll:
+    """Strings used by the rolling feature."""
+
+    # Roll command executed successfully.
+    ROLL_RESULT = "Laisse moi réfléchir ... {result} !"
+
+    # Roll choices are under 2 choices
+    NOT_ENOUGH_CHOICES = "Tu dois rentrer aux moins deux chois séparés par des , !"
 
 
 class Quote:

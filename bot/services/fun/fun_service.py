@@ -31,17 +31,29 @@ async def handle_quoi_message(message: discord.Message) -> None:
     )
 
 
-async def roll_dice(interaction: discord.Interaction, sides: int) -> None:
+async def roll_dice(interaction: discord.Interaction, sides: int | str) -> None:
     """Rolls dice with the given number of sides and replies with the results.
 
     Args:
         interaction: The Discord interaction context.
-        sides: Number of sides on each dice.
+        sides: Number of sides on each dice or a list of choices
     """
-    result = random.randint(1, sides)
+    if isinstance(sides, int):
+        result = random.randint(1, sides)
+    else:
+        choices = [choice.strip() for choice in sides.split(",") if choice.strip()]
+
+        if len(choices) < 2:
+            await interaction.response.send_message(
+                content=fun_strings.Roll.NOT_ENOUGH_CHOICES,
+                ephemeral=True,
+            )
+            return
+
+        result = random.choice(choices)
 
     await interaction.response.send_message(
-        content=fun_strings.ROLL_RESULT.format(result=result),
+        content=fun_strings.Roll.ROLL_RESULT.format(result=result),
     )
 
     logging.info(

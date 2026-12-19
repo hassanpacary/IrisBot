@@ -94,6 +94,7 @@ class FunCommands(commands.Cog):
         self,
         interaction: discord.Interaction,
         sides: app_commands.Range[int, 2, None] = 6,
+        choices: str | None = None,
     ) -> None:
         """Responds to roll slash command.
 
@@ -108,7 +109,10 @@ class FunCommands(commands.Cog):
             interaction.user.name,
             sides,
         )
-        await fun_service.roll_dice(interaction=interaction, sides=sides)
+        if choices:
+            await fun_service.roll_dice(interaction=interaction, sides=choices)
+        else:
+            await fun_service.roll_dice(interaction=interaction, sides=sides)
 
     @app_commands.command(
         name=fun_config.Say.NAME,
