@@ -14,7 +14,7 @@ import logging
 from typing import TYPE_CHECKING
 
 # --- Third-party ---
-from datetime import time, timezone
+from datetime import time, timezone, datetime
 from discord.ext import tasks
 
 # --- Internal ---
@@ -65,8 +65,9 @@ class TasksScheduler:
 
         Resets the quote channel and announce the winners of this month.
         """
-        await quote_fest_service.announce_fest_winners(bot=self.bot)
-        logging.info("Monthly quote fest ended.")
+        if datetime.now(tz=timezone.utc).day == fun_config.Quote.QUOTE_FEST_RESET_DAY:
+            await quote_fest_service.announce_fest_winners(bot=self.bot)
+            logging.info("Monthly quote fest ended.")
 
     @tasks.loop(hours=1)
     async def swap_activity_task(self) -> None:

@@ -18,7 +18,7 @@ import discord
 from dateutil.relativedelta import relativedelta
 
 # --- Internal ---
-from bot.cogs.fun import fun_strings
+from bot.cogs.fun import fun_config, fun_strings
 from bot.config import assets_config, bot_config
 from bot.utils import discord_utils
 
@@ -39,13 +39,12 @@ async def _get_messages_of_month(channel: discord.TextChannel) -> list[discord.M
     start_date = end_date - relativedelta(months=1)
 
     return [
-        message
-        async for message in channel.history(after=start_date, before=end_date)
+        message async for message in channel.history(after=start_date, before=end_date)
     ]
 
 
 async def _get_top_quoted_message(
-        channel: discord.TextChannel,
+    channel: discord.TextChannel,
 ) -> discord.Message:
     """Returns the most reacted message in the channel from the past month.
 
@@ -85,6 +84,23 @@ async def announce_fest_winners(bot: b.Bot) -> None:
     embed = top_message.embeds[0]
     ctx_user = embed.fields[0].value
     author_user = embed.fields[1].value
+
+    quote_role = channel.guild.get_role(
+        discord.Object(id=fun_config.Quote.QUOTE_OF_THE_MONTH_ROLE)
+    )
+    if quote_role is not None:
+        for member in quote_role.members:
+            await member.remove_roles(quote_role, reason="Monthly quote reset")
+
+    # Add quote of the month role for the user in the quote
+    ctx_member = channel.guild.get_member(ctx_user)
+    if ctx_member is not None:
+        await ctx_member.add_roles(quote_role)
+
+    # Add quote of the month role for the user who quoted the quote
+    author_member = channel.guild.get_member(author_user)
+    if author_member is not None:
+        await author_member.add_roles(quote_role)
 
     splitter = discord.File(fp=assets_config.SPLITTER_PATH)
 

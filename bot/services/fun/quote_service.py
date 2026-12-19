@@ -31,33 +31,40 @@ async def _build_message_embed(
         quoted_user: discord.User | discord.Member,
         message_content: str,
         date: datetime,
-        ctx_user: discord.User | discord.Member
+        ctx_user: discord.User | discord.Member,
+        quote_screenshot: str | None = None,
 ) -> discord.Embed:
     """Builds a quote embed for send it in quote channel.
 
     Args:
         quoted_user: The user who was quoted.
         message_content: The quoted message content (by context and reaction).
+        quote_screenshot: The screen of the quote (not obligatoire).
         date: The date the quoted message was sent.
         ctx_user: The user who trigger the command.
 
     Returns:
         A fully constructed discord.Embed instance.
     """
+    if message_content != "":
+        embed_description = (
+            fun_strings.Quote.START_QUOTE
+            + message_content
+            + fun_strings.Quote.END_QUOTE
+        )
+    else:
+        embed_description = ""
+
     return await discord_utils.create_discord_embed(
         color=discord.Color(int(colors_config.YELLOW, 16)),
-        title=quoted_user.display_name,
-        description=fun_strings.Quote.START_QUOTE
-        + message_content
-        + fun_strings.Quote.END_QUOTE,
+        description=embed_description,
+        image_url=quote_screenshot,
         date=date,
-        author=fun_strings.Quote.DISCLOSER_MEMBER.format(
-            user=ctx_user.display_name,
-        ),
-        icon=str(getattr(ctx_user.avatar, "url", MISSING)),
+        author=quoted_user.display_name,
+        icon=str(getattr(quoted_user.avatar, "url", MISSING)),
         fields=[
             (fun_strings.Quote.DISCLOSER_MEMBER, ctx_user.mention),
-            (fun_strings.Quote.QUOTED_USER, quoted_user.mention)
+            (fun_strings.Quote.QUOTED_USER, quoted_user.mention),
         ],
         footer_text=fun_strings.Quote.FOOTER,
     )
@@ -100,26 +107,26 @@ async def quote_user_by_context(
 async def quote_user_by_screenshot(
         interaction: discord.Interaction,
         screen: discord.Attachment,
+        quoted_user: discord.User,
 ) -> None:
     """Quotes a message via a screenshot attachment.
 
     Args:
         interaction: The Discord interaction context.
         screen: The screenshot attachment to quote.
+        quoted_user: The quoted user.
     """
     channel = await discord_utils.get_channel_by_ctx(
         ctx=interaction,
         channel_id=bot_config.ChannelsId.QUOTES,
     )
 
-    embed = await discord_utils.create_discord_embed(
-        color=discord.Color(int(colors_config.YELLOW, 16)),
-        author=fun_strings.Quote.DISCLOSER_MEMBER.format(
-            user=interaction.user.display_name,
-        ),
-        icon=str(getattr(interaction.user.avatar, "url", MISSING)),
-        image_url=screen.url,
-        footer_text=fun_strings.Quote.FOOTER,
+    embed = await _build_message_embed(
+        quoted_user=quoted_user,
+        message_content="",
+        date=interaction.created_at,
+        ctx_user=interaction.user,
+        quote_screenshot=screen.url,
     )
 
     await channel.send(embed=embed)

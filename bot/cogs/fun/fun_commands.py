@@ -64,6 +64,7 @@ class FunCommands(commands.Cog):
         self,
         interaction: discord.Interaction,
         screen: discord.Attachment,
+        target_user: discord.User,
     ) -> None:
         """Responds to quote slash command.
 
@@ -72,6 +73,7 @@ class FunCommands(commands.Cog):
         Args:
             interaction: The Discord interaction context.
             screen: The screenshot attachment to quote (required).
+            target_user: The target user to quote (required).
         """
         logging.info(
             "%s used /quote slash command",
@@ -80,6 +82,7 @@ class FunCommands(commands.Cog):
         await quote_service.quote_user_by_screenshot(
             interaction=interaction,
             screen=screen,
+            quoted_user=target_user
         )
 
     @app_commands.command(

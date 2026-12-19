@@ -21,9 +21,9 @@ class Quote:
 
     # Embed labels
     START_QUOTE = "*— \""
-    END_QUOTE = "\"*"
-    DISCLOSER_MEMBER = "Divulgé par :"
-    QUOTED_USER = "Pris en flagrant délit :"
+    END_QUOTE = "\"*\n"
+    DISCLOSER_MEMBER = "Divulgé par"
+    QUOTED_USER = "Pris en flagrant délit"
     FOOTER = "wbz citation fest"
 
     # End of quote Fest result message send in quote channel.
