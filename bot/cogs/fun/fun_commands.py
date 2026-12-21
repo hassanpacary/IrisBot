@@ -103,6 +103,7 @@ class FunCommands(commands.Cog):
         Args:
             interaction: The Discord interaction context.
             sides: Number of sides on the dice (Defaults to 6).
+            choices: List of choices.
         """
         logging.info(
             "%s used /roll slash command for a %s-sided dice",

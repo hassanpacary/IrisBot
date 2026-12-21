@@ -11,17 +11,24 @@ from __future__ import annotations
 
 # --- Standard library ---
 import logging
+from importlib.metadata import metadata, version
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 # --- Third-party ---
 import discord
 
 # --- Internal ---
-from bot.config import bot_config
+from bot.cogs.core import core_strings
+from bot.config import bot_config, colors_config
+from bot.utils import discord_utils
 
 if TYPE_CHECKING:
     from bot.core import bot as b
 
+# --- Constants ---
+_BANNER_PATH: Path = Path("assets") / "wbz_banner.png"
+_IRIS_ICON_PATH: Path = Path("assets") / "iris_icon.png"
 
 def build_intents() -> discord.Intents:
     """Builds a discord.Intents instance from bot_config.py.
@@ -57,3 +64,69 @@ async def init_databases(bot: b.Bot) -> None:
     await bot.levels_db.execute(query_name="create_table_levels")
 
     logging.info("Databases initialized successfully")
+
+async def send_suggestions(
+        ctx: discord.Interaction,
+        title: str,
+        description: str
+) -> None:
+    """Send the user suggestion in the suggestions channel of the bot.
+
+    Args:
+        ctx: A discord.Interaction instance.
+        title: The title of the suggestion.
+        description: The description of the suggestion.
+    """
+    channel = await discord_utils.get_channel_by_ctx(
+        ctx=ctx,
+        channel_id=bot_config.ChannelsId.SUGGESTIONS,
+    )
+
+    embed = await discord_utils.create_discord_embed(
+        color=discord.Color(int(colors_config.RED, 16)),
+        title=title,
+        description=description,
+        date=ctx.created_at,
+        author=ctx.user.name,
+        icon=ctx.user.avatar,
+        footer_text=discord_utils.get_guild_name(guild=ctx.guild),
+        footer_icon_url=discord_utils.get_guild_icon(guild=ctx.guild),
+    )
+
+    await channel.send(embed=embed)
+
+    await ctx.response.send_message(
+        content=core_strings.SUGGESTION_SEND,
+        ephemeral=True,
+    )
+
+
+async def send_informations(ctx: discord.Interaction) -> None:
+    """Send the information of the bot in an embed message.
+
+    Args:
+        ctx: A discord.Interaction instance.
+    """
+    banner = discord.File(_BANNER_PATH, filename="banner.png")
+    iris_icon = discord.File(_IRIS_ICON_PATH, filename="iris_icon.png")
+
+    embed = await discord_utils.create_discord_embed(
+        color=discord.Color(int(colors_config.ORANGE, 16)),
+        title=core_strings.Informations.TITLE,
+        description=core_strings.Informations.DESCRIPTION,
+        date=ctx.created_at,
+        author=core_strings.Informations.AUTHOR,
+        fields=[
+            (core_strings.Informations.LIBELLE_VERSION, version("iris-bot")),
+            (core_strings.Informations.LIBELLE_GITHUB, metadata("iris-bot")['summary']),
+        ],
+        thumbnail_url="attachment://iris_icon.png",
+        image_url="attachment://banner.png",
+        footer_text=discord_utils.get_guild_name(guild=ctx.guild),
+        footer_icon_url=discord_utils.get_guild_icon(guild=ctx.guild),
+    )
+
+    await ctx.response.send_message(
+        embed=embed,
+        files=[banner, iris_icon],
+    )

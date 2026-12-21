@@ -10,7 +10,7 @@ import logging
 import os
 
 # --- Internal ---
-from bot.cogs.core import core_listeners
+from bot.cogs.core import core_commands, core_listeners
 
 
 async def setup(bot) -> None:
@@ -21,5 +21,6 @@ async def setup(bot) -> None:
         bot: The Discord bot instance.
     """
     if os.getenv("CORE_COG_ACTIVE"):
+        await bot.add_cog(core_commands.CoreCommands(bot))
         await bot.add_cog(core_listeners.CoreListeners(bot))
         logging.info("Core cog loaded successfully")
