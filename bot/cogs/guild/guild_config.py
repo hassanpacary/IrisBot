@@ -22,13 +22,16 @@ class AdminCommands:
 class Itad:
     """ITAD feature metadata constants."""
 
+    # Country use for check deals
+    COUNTRY = "FR"
+
     # Filter used by the ITAD API URL.
     # With this filter, we only include deals for games or bundles
     # that have a metacritic score of over 65% and are available on GOG,
     # the Humble Store, Steam, or the Epic Games Store.
     PARAMS = (
         "N4IgLgngDgpiBcBtAjAGgMwF1UgLYzAEMBVAZxgCcFRcBLAOwQDYBWHXQgDwWQAZeAv"
-        "jlIALAPZRSROjboA7KiZpkTTAKA%3D"
+        "jlIALAPZRSCROjboA7KiZpkTTAKA="
     )
 
     # Dict of game store icon, based on their ITAD ID.

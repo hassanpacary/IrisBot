@@ -40,14 +40,18 @@ async def load_json(fp: Path) -> dict:
     Returns:
         The parsed JSON content as a dict, or an empty dict on error.
     """
+    json_content = {}
+    fp.parent.mkdir(parents=True, exist_ok=True)
+
+    if not fp.exists():
+        fp.write_text("{}", encoding="utf-8")
+        return {}
+
     try:
         return json.loads(fp.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        logging.error("Deals list file not found: %s", fp)
-        return {}
     except json.JSONDecodeError as e:
         logging.error("Failed to parse deals list file: %s", e)
-        return {}
+        return json_content
 
 
 async def write_file(fp: str, data: bytes) -> bool:

@@ -23,7 +23,6 @@ from bot.core import environment
 
 # --- Constants ---
 _ITAD_API_URL: str = "https://api.isthereanydeal.com/deals/v2"
-_ITAD_HEADERS: dict = {"Content-Type": "application/json"}
 
 
 async def _fetch_raw_deals() -> dict:
@@ -34,17 +33,14 @@ async def _fetch_raw_deals() -> dict:
     """
     params = {
         "key": environment.get_env_var("ITAD_API_KEY"),
-        "params": guild_config.Itad.PARAMS,
+        "country": guild_config.Itad.COUNTRY,
+        "filter": guild_config.Itad.PARAMS,
     }
 
     try:
         async with aiohttp.ClientSession() as session:
-            resp = await session.get(
-                url=_ITAD_API_URL,
-                headers=_ITAD_HEADERS,
-                params=params,
-            )
-        return await resp.json()
+            async with session.get(url=_ITAD_API_URL, params=params) as resp:
+                return await resp.json()
     except aiohttp.ClientError as e:
         logging.error("Failed to fetch deals from ITAD: %s", e)
         return {}
@@ -61,8 +57,8 @@ async def _resolve_deal_url(url: str) -> str:
     """
     try:
         async with aiohttp.ClientSession() as session:
-            resp = await session.get(url=url, allow_redirects=True)
-        return str(resp.url)
+            async with session.get(url=url, allow_redirects=True) as resp:
+                return str(resp.url.with_query(None).with_fragment(None))
     except aiohttp.ClientError as e:
         logging.warning("Failed to resolve URL %s: %s", url, e)
         return url
@@ -93,13 +89,13 @@ async def fetch_deals() -> list[dict]:
             "type": deal["type"],
             "assets": deal["assets"],
             "deal": {
-                "shop": _resolve_deal_url(deal["deal"]["shop"]),
+                "shop": deal["deal"]["shop"],
                 "new_price": deal["deal"]["price"]["amount"],
                 "old_price": deal["deal"]["regular"]["amount"],
                 "pourcent": deal["deal"]["cut"],
                 "historyLow": deal["deal"]["storeLow"]["amount"],
                 "limit_date": deal["deal"]["expiry"],
-                "url": deal["deal"]["url"],
+                "url": await _resolve_deal_url(deal["deal"]["url"]),
             },
         }
         for deal in data.get("list", [])

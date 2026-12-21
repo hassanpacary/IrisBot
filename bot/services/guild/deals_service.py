@@ -17,7 +17,6 @@ from typing import TYPE_CHECKING
 
 # --- Third-party ---
 import discord
-from discord import TextChannel
 
 # --- Internal ---
 from bot.api.is_there_any_deals import itad_api_requests
@@ -74,7 +73,7 @@ async def _build_deal_embed(deal: dict) -> discord.Embed:
             (
                 guild_strings.DealsEmbedFields.OLD_PRICE_LABEL,
                 guild_strings.DealsEmbedFields.OLD_PRICE.format(
-                    new_price=deal['deal']['old_price'],
+                    old_price=deal['deal']['old_price'],
                 ),
             ),
             (
@@ -85,9 +84,7 @@ async def _build_deal_embed(deal: dict) -> discord.Embed:
             ),
         ],
         thumbnail_url=str(
-            guild_config.Itad.STORES_ICONS[
-                str(deal['deal']['shop']['id']),
-            ],
+            guild_config.Itad.STORES_ICONS[str(deal['deal']['shop']['id'])],
         ),
         image_url=asset,
     )
@@ -105,20 +102,22 @@ async def check_deals(bot: b.Bot) -> None:
     Raises:
         ValueError: If deals channel is not a TextChannel.
     """
-    channel = discord_utils.get_channel_by_ctx(
+    channel = await discord_utils.get_channel_by_ctx(
         ctx=bot,
         channel_id=bot_config.ChannelsId.DEALS,
     )
 
-    if not isinstance(channel, TextChannel):
-        raise ValueError("Deals channel is not a TextChannel")
-
     old_deal_ids = await files_utils.load_json(fp=_DEALS_LIST_PATH)
-    new_deals: list = await itad_api_requests.fetch_deals()
 
-    for deal in new_deals:
+    news_deals: list = await itad_api_requests.fetch_deals()
+    print(news_deals)
+
+    for deal in news_deals:
         if deal['id'] not in old_deal_ids:
             embed = await _build_deal_embed(deal)
             await channel.send(embed=embed)
 
-    await files_utils.write_json(fp=_DEALS_LIST_PATH, data=[d['id'] for d in new_deals])
+    await files_utils.write_json(
+        fp=_DEALS_LIST_PATH,
+        data=[d['id'] for d in news_deals]
+    )

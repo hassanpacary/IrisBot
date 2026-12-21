@@ -43,7 +43,7 @@ class TasksScheduler:
         self.fest_end_task.start()
         self.check_deals_task.start()
 
-    @tasks.loop(hours=1)
+    @tasks.loop(minutes=15)
     async def check_deals_task(self) -> None:
         """Task loop every hour.
 
