@@ -30,8 +30,9 @@ class Itad:
     # that have a metacritic score of over 65% and are available on GOG,
     # the Humble Store, Steam, or the Epic Games Store.
     PARAMS = (
-        "N4IgLgngDgpiBcBtAjAGgMwF1UgLYzAEMBVAZxgCcFRcBLAOwQDYBWHXQgDwWQAZeAv"
-        "jlIALAPZRSCROjboA7KiZpkTTAKA="
+        "N4IgxgrgLiBcoFsCWA7OBmdAaECCGAHnAIwAMpAvjgGYA2eA5nCAHIg5QCeADgKZwBtYlnQBdHAGc"
+        "ovPAgAKvAE5g4iVHADspHPiKwylHbyh4AqhKWrc62Fp2ES5KiAkALAPbcJg9AFYRGlgAbMLEQaIUQA"
+        ";sort:-time",
     )
 
     # Dict of game store icon, based on their ITAD ID.

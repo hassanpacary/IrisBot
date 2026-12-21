@@ -1,6 +1,6 @@
 [project]
 name = "iris-bot"
-version = "1.1.8"
+version = "1.1.9"
 requires-python = ">=3.13"
 dependencies = [
     "easy-pil==0.9.1",
