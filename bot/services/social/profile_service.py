@@ -37,6 +37,7 @@ async def _create_user_card(
     font_italic = Font(path=assets_config.Font.FONT_ITALIC_PATH, size=90)
 
     card_template = Editor(assets_config.CARD_TEMPLATE_PATH)
+    warma_icon = Editor(assets_config.WARMA_ICON_PATH)
     member_avatar_img = await load_image_async(str(user.display_avatar.url))
     member_name = user.display_name.upper()
 
@@ -46,6 +47,7 @@ async def _create_user_card(
 
     card = Editor(Canvas((900, 300), color=int(colors_config.ORANGE, 16)))
     card.paste(card_template, (0, 0))
+    card.paste(warma_icon, (420, 241))
 
     member_avatar = Editor(
         member_avatar_img,
@@ -71,7 +73,7 @@ async def _create_user_card(
         color=f"#{colors_config.WHITE}",
     )
     card.text(
-        (480, 245),
+        (450, 245),
         social_strings.ProfileCard.XP_LABEL.format(xp=xp, next_level=next_level),
         font=font,
         color=f"#{colors_config.WHITE}",

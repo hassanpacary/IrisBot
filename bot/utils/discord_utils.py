@@ -152,20 +152,20 @@ def get_guild_icon(
     return str(getattr(icon, "url", MISSING)) if icon else MISSING
 
 def get_guild_name(
-        message: discord.Message,
+        guild: discord.Guild,
 ) -> str:
     """Returns the guild name, or empty string if unavailable.
 
     Args:
-        message: The discord.Message instance.
+        guild: The discord.Guild instance.
 
     Returns:
         The guild name, or an empty string if unavailable.
     """
     guild_name = ""
 
-    if message.guild is not None:
-        if message.guild.name is not None:
-            guild_name = message.guild.name
+    if guild is not None:
+        if guild.name is not None:
+            guild_name = guild.name
 
     return guild_name

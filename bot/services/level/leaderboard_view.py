@@ -12,7 +12,6 @@ from typing import cast
 # --- Third-party ---
 import discord
 from discord.ui import View, button
-from discord.utils import MISSING
 
 # --- Internal ---
 from bot.cogs.level import level_strings
@@ -59,7 +58,7 @@ class LeaderboardView(View):
             return False
         return True
 
-    async def get_embed(self, ctx: discord.Interaction) -> discord.Embed:
+    async def get_embed(self) -> discord.Embed:
         """Builds the embed for the current page.
 
         Returns:
@@ -70,7 +69,6 @@ class LeaderboardView(View):
             current_page=self.current_page + 1,
             pages=len(self.pages),
         )
-        icon = str(guild.icon.url) if hasattr(guild.icon, "url") else MISSING
         fields = []
 
         for i, row in enumerate(
@@ -100,8 +98,8 @@ class LeaderboardView(View):
         return await discord_utils.create_discord_embed(
             color=discord.Color(int(colors_config.ORANGE, 16)),
             title=title,
-            author=discord_utils.get_guild_name(message=ctx.message),
-            icon=icon,
+            author=discord_utils.get_guild_name(guild=guild),
+            icon=discord_utils.get_guild_icon(guild=guild),
             fields=fields,
             fields_is_inline=False,
         )
@@ -112,7 +110,7 @@ class LeaderboardView(View):
         Args:
             interaction: The button interaction that triggered the update.
         """
-        leaderboard = await self.get_embed(ctx=interaction)
+        leaderboard = await self.get_embed()
         await interaction.response.edit_message(embed=leaderboard, view=self)
 
     @button(

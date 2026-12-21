@@ -32,5 +32,5 @@ class Leaderboard:
     PREVENT_OTHER_MEMBER_INTERACTION = "Bouge."
     TITLE = "👑 Leaderboard — Page {current_page}/{pages}"
     UNKNOWN_USER = "unknow_user"
-    USER_LEVEL_FIELD = "**Niveau :** {level} | **XP :** {xp}/{next_level}"
+    USER_LEVEL_FIELD = "**Niveau ** {level} | **Warmas ** {xp}/{next_level}"
     USER_NAME_FIELD = "{rank} — {display_name}"

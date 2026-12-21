@@ -44,7 +44,7 @@ async def log_deleted_message(
         author=guild_strings.Logs.DELETED_MESSAGE,
         icon=icon,
         thumbnail_url=str(message.author.display_avatar.url),
-        footer_text=discord_utils.get_guild_name(message=message),
+        footer_text=discord_utils.get_guild_name(guild=message.guild),
     )
 
     channel = await discord_utils.get_channel_by_ctx(
@@ -79,7 +79,7 @@ async def log_edited_message(
             (guild_strings.Logs.NEW_MESSAGE_FIELD, message_after.content),
         ],
         thumbnail_url=str(message_before.author.display_avatar.url),
-        footer_text=discord_utils.get_guild_name(message=message_before),
+        footer_text=discord_utils.get_guild_name(guild=message_before.guild),
     )
 
     channel = await discord_utils.get_channel_by_ctx(
