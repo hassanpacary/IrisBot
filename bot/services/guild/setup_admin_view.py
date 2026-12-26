@@ -166,7 +166,7 @@ class SetupView(View):
     @button(
         label=guild_strings.Setup.Modal.QUOTE_TITLE,
         style=discord.ButtonStyle.blurple,
-        emoji="🎐"
+        emoji="📸"
     )
     async def quotes_button(
         self: "SetupView",
@@ -224,7 +224,7 @@ class SetupView(View):
     @button(
         label=guild_strings.Setup.Modal.MODERATION_TITLE,
         style=discord.ButtonStyle.blurple,
-        emoji="🐉",
+        emoji="🎐",
     )
     async def moderation_button(
         self: "SetupView",

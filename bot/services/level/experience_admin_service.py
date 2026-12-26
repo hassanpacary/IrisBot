@@ -36,6 +36,7 @@ async def grant_xp_by_admin(
     """
     await experience_service.apply_xp(
         ctx=interaction,
+        guild_id=interaction.guild_id,
         user_id=user.id,
         xp_add=amount,
         user=user,
@@ -73,7 +74,7 @@ async def reset_user_level(
     Raises:
         ValueError: If the user is not in the database.
     """
-    user_db = await db.fetchone("fetch_one", user.id)
+    user_db = await db.fetchone("fetch_one", interaction.guild_id, user.id)
 
     if not user_db:
         await interaction.response.send_message(
@@ -82,7 +83,7 @@ async def reset_user_level(
         )
         raise ValueError(f"Reset failed, user {user.id} not found in database")
 
-    await db.execute("update_level", 0, 0, 50, user.id)
+    await db.execute("update_level", 0, 0, 50, interaction.guild_id, user.id)
 
     await interaction.response.send_message(
         content=level_strings.LEVEL_RESET.format(user=user.mention),

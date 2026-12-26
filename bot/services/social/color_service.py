@@ -70,14 +70,14 @@ async def _create_color_role(
         positions={created_role: guild_settings["color_position"] - 1}
     )
 
-    color_data = await color_db.fetchone("fetch_one", member.id)
+    color_data = await color_db.fetchone("fetch_one", guild.id, member.id)
     if not color_data:
-        await color_db.execute("insert_color",member.id, created_role.id)
+        await color_db.execute("insert_color", guild.id, member.id, created_role.id)
     else:
         old_role = guild.get_role(color_data["color"])
         if old_role is not None:
             await old_role.delete(reason=social_strings.Color.DELETE_REASON)
-        await color_db.execute("update_color", created_role.id, member.id)
+        await color_db.execute("update_color", created_role.id, guild.id, member.id)
 
     await member.add_roles(
         created_role,
@@ -125,6 +125,7 @@ async def check_ability_of_use_color_command(   # pylint: disable=too-many-argum
 
     user_db = await level_db.fetchone(
         "fetch_one",
+        interaction.guild_id,
         interaction.user.id
     )
     user_level = user_db["level"] if user_db else 0

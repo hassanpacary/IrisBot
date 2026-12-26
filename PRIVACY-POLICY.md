@@ -30,13 +30,12 @@ Discord traite aussi vos données de son côté, selon sa propre
 
 | Données                                                                     | Utilité                               |
 |-----------------------------------------------------------------------------|---------------------------------------|
-| Identifiant Discord, expérience, niveau et seuil du prochain niveau         | Niveaux, profil, leaderboard, couleur |
-| Identifiant Discord et identifiant du rôle de couleur                       | Couleur personnalisée                 |
+| Identifiants Discord et du serveur, expérience, niveau et prochain seuil    | Niveaux, profil, leaderboard, couleur |
+| Identifiants Discord, du serveur et du rôle de couleur                      | Couleur personnalisée                 |
 | Identifiant du serveur, salons et rôle choisis, autres réglages de `/setup` | Configuration du serveur              |
 
 Votre niveau est créé dès votre premier message dans un serveur dans lequel Iris est 
-présent et où il peut lire ce message. Il est commun à tous les serveurs utilisant 
-cette instance.
+présent et où il peut lire ce message. Il est propre à chaque serveur.
 
 Ces bases ne contiennent ni le texte de vos messages, ni votre nom, ni votre avatar.
 

@@ -100,7 +100,7 @@ async def display_profile(
         db: The level database manager instance.
         user: The Discord user whose profile will be displayed.
     """
-    user_db = await db.fetchone("fetch_one", user.id)
+    user_db = await db.fetchone("fetch_one", interaction.guild_id, user.id)
 
     if not user_db:
         await interaction.response.send_message(

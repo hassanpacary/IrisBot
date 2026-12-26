@@ -118,9 +118,8 @@ d'acheter. Nous ne sommes pas partie à vos achats.
 Les Warmas, niveaux, leaderboard et rôles n'ont aucune valeur monétaire. Ils ne peuvent
 être ni échangés ni remboursés, et peuvent être modifiés, réinitialisés ou perdus.
 
-Votre progression est **commune à tous les serveurs** qui utilisent cette instance
-d'Iris. Votre niveau peut donc apparaître dans le classement d'un autre serveur
-utilisant le bot.
+Votre progression est **propre à chaque serveur** : votre niveau et votre couleur sur un
+serveur n'ont aucun effet sur les autres.
 
 ## 9. Données traitées
 
@@ -128,8 +127,8 @@ Pour fonctionner, Iris lit les messages des salons auxquels il a accès. Il enre
 
 | Données                                                                        | Utilité                                |
 |--------------------------------------------------------------------------------|----------------------------------------|
-| Identifiant Discord, expérience et niveau                                      | Niveaux, profil, classement            |
-| Identifiant Discord et identifiant du rôle de couleur                          | Couleur personnalisée                  |
+| Identifiants Discord et du serveur, expérience et niveau                       | Niveaux, profil, classement            |
+| Identifiants Discord, du serveur et du rôle de couleur                         | Couleur personnalisée                  |
 | Identifiant et réglages du serveur                                             | Configuration                          |
 | logs techniques : noms d'utilisateur, commandes utilisées et certains contenus | Fonctionnement, sécurité et diagnostic |
 

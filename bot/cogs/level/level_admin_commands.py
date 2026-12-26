@@ -64,9 +64,10 @@ class LevelAdminCommands(commands.Cog):
         )
         await experience_admin_service.grant_xp_by_admin(
             interaction=interaction,
-            db=self.bot.levels_db,
             amount=amount,
             user=user,
+            level_db=self.bot.levels_db,
+            guild_db=self.bot.guilds_db,
         )
 
     @app_commands.command(

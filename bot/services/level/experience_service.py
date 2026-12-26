@@ -18,7 +18,7 @@ from bot.utils import db_manager, discord_utils
 
 
 async def _calcul_next_level(
-        ctx: discord.Message | discord.Interaction,
+        guild_id: int,
         level: int,
         next_level: int,
         guild_db: db_manager.DatabaseManager
@@ -28,7 +28,7 @@ async def _calcul_next_level(
     Formula: next_level + (level * _XP_PER_LEVEL_MULTIPLIER)
 
     Args:
-        ctx: The ctx Discord message or interaction.
+        guild_id: The ID of the guild the user is leveling up in.
         level: The current level after leveling up.
         next_level: The previous XP threshold.
         guild_db: The database manager for retrieve guild settings
@@ -36,14 +36,6 @@ async def _calcul_next_level(
     Returns:
         The new XP threshold for the next level.
     """
-    if isinstance(ctx, discord.Message):
-        if ctx.guild is None:
-            return None
-
-        guild_id = ctx.guild.id
-    else:
-        guild_id = ctx.guild_id
-
     guild_settings = await guild_db.fetchone(
         "fetch_one",
         guild_id
@@ -59,6 +51,7 @@ async def _calcul_next_level(
 
 async def _check_level_up(  # pylint: disable=too-many-arguments, too-many-positional-arguments
         ctx: discord.Message | discord.Interaction,
+        guild_id: int,
         xp: int,
         level: int,
         next_level: int,
@@ -73,6 +66,7 @@ async def _check_level_up(  # pylint: disable=too-many-arguments, too-many-posit
 
     Args:
         ctx: The Discord message or interaction context.
+        guild_id: The ID of the guild the level belongs to.
         xp: The user's current XP after the addition.
         level: The user's current level.
         next_level: The XP required to reach the next level.
@@ -89,7 +83,7 @@ async def _check_level_up(  # pylint: disable=too-many-arguments, too-many-posit
         xp -= next_level
         level += 1
         next_level = await _calcul_next_level(
-            ctx=ctx, level=level, next_level=next_level, guild_db=guild_db
+            guild_id=guild_id, level=level, next_level=next_level, guild_db=guild_db
         )
 
         await level_db.execute(
@@ -97,6 +91,7 @@ async def _check_level_up(  # pylint: disable=too-many-arguments, too-many-posit
             xp,
             level,
             next_level,
+            guild_id,
             user.id,
         )
 
@@ -120,6 +115,7 @@ async def _check_level_up(  # pylint: disable=too-many-arguments, too-many-posit
 
 async def apply_xp( # pylint: disable=too-many-arguments, too-many-positional-arguments
         ctx: discord.Message | discord.Interaction,
+        guild_id: int,
         user_id: int,
         xp_add: int,
         user: discord.Member | discord.User,
@@ -130,17 +126,18 @@ async def apply_xp( # pylint: disable=too-many-arguments, too-many-positional-ar
 
     Args:
         ctx: The Discord message or interaction context.
+        guild_id: The ID of the guild the XP is earned in.
         user_id: The Discord user ID to update.
         xp_add: The amount of XP to add.
         user: The Discord user or member instance.
         level_db: The level database manager for level data.
         guild_db: The guild database manager for retrieve guild settings.
     """
-    user_db = await level_db.fetchone("fetch_one", user_id)
+    user_db = await level_db.fetchone("fetch_one", guild_id, user_id)
 
     if not user_db:
-        await level_db.execute("insert_user", user_id)
-        user_db = await level_db.fetchone("fetch_one", user_id)
+        await level_db.execute("insert_user", guild_id, user_id)
+        user_db = await level_db.fetchone("fetch_one", guild_id, user_id)
 
     if user_db is not None:
         xp = int(user_db["xp"]) + xp_add
@@ -149,6 +146,7 @@ async def apply_xp( # pylint: disable=too-many-arguments, too-many-positional-ar
 
         level_up = await _check_level_up(
             ctx=ctx,
+            guild_id=guild_id,
             xp=xp,
             level=level,
             next_level=next_level,
@@ -158,7 +156,7 @@ async def apply_xp( # pylint: disable=too-many-arguments, too-many-positional-ar
         )
 
         if not level_up:
-            await level_db.execute("update_xp", xp, user_id)
+            await level_db.execute("update_xp", xp, guild_id, user_id)
 
 
 async def grant_xp_on_message(
@@ -190,6 +188,7 @@ async def grant_xp_on_message(
 
     await apply_xp(
         ctx=message,
+        guild_id=message.guild.id,
         user_id=message.author.id,
         xp_add=xp_add,
         user=message.author,

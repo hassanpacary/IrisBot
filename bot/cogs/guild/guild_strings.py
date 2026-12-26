@@ -93,7 +93,7 @@ class Setup:
 
     TITLE = "『 Configuration de {guild} 』"
     DESCRIPTION = (
-        "### 🎐 》 Citations\n"
+        "### 📸 》 Citations\n"
         "-# Configuration de la fonctionnalités de Citations et de son festival "
         "*(mensuel)*\n"
         "- *Fin des festivités pour toutes les guildes le {quote_reset_day} de chaque "
@@ -104,7 +104,7 @@ class Setup:
         "\n"
         "―――――――――――――――――――――\n"
         "\n"
-        "### 🐉 》 Modération\n"
+        "### 🎐 》 Modération\n"
         "-# Configuration des commandes de modération\n"
         "- **Messages maximum supprimés par purge :** {purge_amount}\n"
         "- **Canal de bienvenue :** {ch_welcome}\n"

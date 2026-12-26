@@ -48,12 +48,15 @@ async def display_leaderboard(
     if guild_settings is None:
         return
 
-    leaderboard_data = await level_db.fetchall("fetch_leaderboard")
+    leaderboard_data = await level_db.fetchall(
+        "fetch_leaderboard",
+        interaction.guild_id
+    )
 
     pages = _paginate(
         data=list(leaderboard_data),
         page_size=guild_settings["leaderboard_page_size"],
-    )
+    ) or [[]]
     view = leaderboard_view.LeaderboardView(
         ctx=interaction,
         pages=pages,
