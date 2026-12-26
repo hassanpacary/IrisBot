@@ -47,5 +47,6 @@ class LevelListeners(commands.Cog):
 
         await experience_service.grant_xp_on_message(
             message=message,
-            db=self.bot.levels_db,
+            level_db=self.bot.levels_db,
+            guild_db=self.bot.guilds_db,
         )

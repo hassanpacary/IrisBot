@@ -59,7 +59,7 @@ class CoreCommands(commands.Cog):
         )
 
         await core_service.send_suggestions(
-            ctx=interaction,
+            interaction=interaction,
             title=title,
             description=description
         )
@@ -81,4 +81,4 @@ class CoreCommands(commands.Cog):
             interaction.user.name,
         )
 
-        await core_service.send_informations(ctx=interaction)
+        await core_service.send_informations(interaction=interaction)

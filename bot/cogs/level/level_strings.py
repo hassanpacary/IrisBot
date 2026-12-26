@@ -11,8 +11,7 @@ LEVEL_UP = "{user} vient de passer niveau {level} !"
 
 # Give command executed successfully.
 GIVE_XP = (
-    "{amount} points d'expérience viennent d'être gracieusement donnés "
-    "à {user}"
+    "{amount} points d'expérience viennent d'être gracieusement donnés à {user}"
 )
 
 # Reset command executed successfully.
@@ -27,10 +26,11 @@ class Leaderboard:
     """Strings used by the leaderboard feature.
     Used for construct the Leaderboard view."""
 
-    BUTTON_NEXT = "➡️ Suivant"
-    BUTTON_PREVIOUS = "⬅️ Précédent"
-    PREVENT_OTHER_MEMBER_INTERACTION = "Bouge."
-    TITLE = "👑 Leaderboard — Page {current_page}/{pages}"
+    BUTTON_NEXT = "Suivant"
+    BUTTON_PREVIOUS = "Précédent"
+    PREVENT_OTHER_MEMBER_INTERACTION = "Dégage de là, pas pour toi"
+    TITLE = "『 👑 Leaderboard 』"
+    DESCRIPTION = "Page {current_page}/{pages}"
     UNKNOWN_USER = "unknow_user"
     USER_LEVEL_FIELD = "**Niveau ** {level} | **Warmas ** {xp}/{next_level}"
-    USER_NAME_FIELD = "{rank} — {display_name}"
+    USER_NAME_FIELD = "{rank} 》 {display_name}"

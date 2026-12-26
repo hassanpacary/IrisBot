@@ -91,10 +91,11 @@ class SocialCommands(commands.Cog):
         )
         await color_service.check_ability_of_use_color_command(
             interaction=interaction,
-            color_db=self.bot.colors_db,
             level_db=self.bot.levels_db,
             role_name=name,
             hex_value=color,
+            color_db=self.bot.colors_db,
+            guild_db=self.bot.guilds_db,
         )
 
     @app_commands.command(

@@ -5,23 +5,12 @@ Centralize the level feature configuration and commands name - description.
 © by hassanpacary
 """
 
-# Maximum amount of XP that can be awarded to a user for each message sent.
-# Random amount: 1 to RANDOM_XP_MAX.
-RANDOM_XP_MAX = 3
-
-# Multiplier used in the formula to calculate the amount of XP the user will need
-# to level up.
-XP_PER_LEVEL_MULTIPLIER = 25
-
 
 class Leaderboard:
     """Leaderboard feature metadata constants."""
 
     NAME = "leaderboard"
     DESCRIPTION = "Classements par level et experience des membres du discord"
-
-    # Number of users in each page of the leaderboard.
-    LEADERBOARD_PAGE_SIZE = 10
 
 
 class AdminCommands:

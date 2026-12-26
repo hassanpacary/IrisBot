@@ -3,13 +3,15 @@
 © by hassanpacary
 """
 
+# Core cog use multiples colors depending on the situation
+
 # For fun cog.
 YELLOW = "fdc830"
 
 # For social cog.
 ORANGE = "f9a532"
 
-# For core and guild cog.
+# For guild cog.
 RED = "e94057"
 
 # For multiples purpose.

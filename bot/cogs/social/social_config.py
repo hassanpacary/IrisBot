@@ -22,12 +22,6 @@ class Color:
     NAME = "color"
     DESCRIPTION = "Choisis ta propre couleur"
 
-    # Required level for use custom color feature.
-    LEVEL_FOR_USE_COLOR_COMMAND = 3
-
-    # Role ID for move created custom role in guild roles list.
-    COLOR_ROLE_ID_POSITION = 1471313232651358218
-
 
 class Profile:
     """Profile feature metadata constants."""

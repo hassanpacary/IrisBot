@@ -19,25 +19,28 @@ from bot.utils import db_manager
 
 
 async def grant_xp_by_admin(
-    interaction: discord.Interaction,
-    db: db_manager.DatabaseManager,
-    amount: int,
-    user: discord.User,
+        interaction: discord.Interaction,
+        amount: int,
+        user: discord.User,
+        level_db: db_manager.DatabaseManager,
+        guild_db: db_manager.DatabaseManager,
 ) -> None:
     """Grants a specific amount of XP to a target user via admin command.
 
     Args:
         interaction: The Discord interaction context.
-        db: The database manager instance.
         amount: The amount of XP to grant.
         user: The Discord user to receive the XP.
+        level_db: The level database manager for levels data.
+        guild_db: The guild database manager for retrieve guild settings.
     """
     await experience_service.apply_xp(
         ctx=interaction,
-        db=db,
         user_id=user.id,
         xp_add=amount,
         user=user,
+        level_db=level_db,
+        guild_db=guild_db
     )
 
     await interaction.response.send_message(
@@ -70,7 +73,7 @@ async def reset_user_level(
     Raises:
         ValueError: If the user is not in the database.
     """
-    user_db = await db.fetchall("fetch_all", user.id)
+    user_db = await db.fetchone("fetch_one", user.id)
 
     if not user_db:
         await interaction.response.send_message(

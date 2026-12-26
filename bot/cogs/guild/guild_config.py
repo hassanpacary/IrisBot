@@ -15,25 +15,16 @@ class AdminCommands:
         NAME = "purge"
         DESCRIPTION = "Iris supprime tes secrets les plus sombres du salon (Défaut 1)"
 
-        # Maximum amount of messages that can be purged.
-        PURGE_AMOUNT_MAX = 100
+
+    class Setup:
+        """Setup feature metadata constants."""
+
+        NAME = "setup"
+        DESCRIPTION = "Configure Iris pour ton serveur Discord"
 
 
 class Itad:
     """ITAD feature metadata constants."""
-
-    # Country use for check deals
-    COUNTRY = "FR"
-
-    # Filter used by the ITAD API URL.
-    # With this filter, we only include deals for games or bundles
-    # that have a metacritic score of over 65% and are available on GOG,
-    # the Humble Store, Steam, or the Epic Games Store.
-    PARAMS = (
-        "N4IgxgrgLiBcoFsCWA7OBmdAaECCGAHnAIwAMpAvjgGYA2eA5nCAHIg5QCeADgKZwBtYlnQBdHAGc"
-        "ovPAgAKvAE5g4iVHADspHPiKwylHbyh4AqhKWrc62Fp2ES5KiAkALAPbcJg9AFYRGlgAbMLEQaIUQA"
-        ";sort:-time",
-    )
 
     # Dict of game store icon, based on their ITAD ID.
     STORES_ICONS = {

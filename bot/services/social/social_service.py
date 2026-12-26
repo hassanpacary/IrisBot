@@ -30,7 +30,7 @@ async def retrieve_avatar(
     embed = await discord_utils.create_discord_embed(
         color=discord.Color(int(colors_config.ORANGE, 16)),
         author=social_strings.AvatarEmbedFields.AUTHOR.format(user=user.name),
-        icon=discord_utils.get_guild_icon(bot=None, guild=interaction.guild),
+        icon=discord_utils.get_guild_icon(guild=interaction.guild),
         image_url=str(user.display_avatar.url),
     )
 

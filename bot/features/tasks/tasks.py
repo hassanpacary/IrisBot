@@ -18,7 +18,7 @@ from datetime import time, timezone, datetime
 from discord.ext import tasks
 
 # --- Internal ---
-from bot.cogs.fun import fun_config
+from bot.config import bot_config
 from bot.services.fun import quote_fest_service
 from bot.services.guild import activity_service, deals_service
 
@@ -50,24 +50,36 @@ class TasksScheduler:
         Checks videos games stores for discounted prices
         and sends them in a Discord channel.
         """
-        await deals_service.check_deals(bot=self.bot)
+        await deals_service.check_deals(bot=self.bot, db=self.bot.guilds_db)
         logging.info("Videos games deals checked whis IsThereAnyDeals API.")
 
     @tasks.loop(
         time=time(
-            hour=fun_config.Quote.QUOTE_FEST_RESET_HOUR,
-            minute=fun_config.Quote.QUOTE_FEST_RESET_MINUTE,
+            hour=bot_config.QUOTE_FEST_RESET_HOUR,
+            minute=bot_config.QUOTE_FEST_RESET_MINUTE,
             tzinfo=timezone.utc,
         )
     )
     async def fest_end_task(self) -> None:
-        """The loop is set at 1st of each month at 18:00.
+        """Runs every day at the reset time, and acts only on the reset day.
 
-        Resets the quote channel and announce the winners of this month.
+        Announces the quote of the month in every guild that has a quotes channel.
         """
-        if datetime.now(tz=timezone.utc).day == fun_config.Quote.QUOTE_FEST_RESET_DAY:
-            await quote_fest_service.announce_fest_winners(bot=self.bot)
-            logging.info("Monthly quote fest ended.")
+        if datetime.now(tz=timezone.utc).day != bot_config.QUOTE_FEST_RESET_DAY:
+            return
+
+        for guild_settings in await self.bot.guilds_db.fetchall("fetch_guilds_quotes"):
+            guild = self.bot.get_guild(guild_settings["guild"])
+            if guild is None:
+                continue
+
+            await quote_fest_service.announce_fest_winners(
+                guild=guild,
+                channel_id=guild_settings["ch_quotes"],
+                role_id=guild_settings["quote_role"],
+            )
+            logging.info("Monthly quote fest ended for %s.", guild.name)
+
 
     @tasks.loop(hours=1)
     async def swap_activity_task(self) -> None:

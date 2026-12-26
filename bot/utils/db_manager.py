@@ -6,7 +6,7 @@ comments. Then executed by name via execute(), fetchone(), and fetchall().
 
 © by hassanpacary
 """
-
+import logging
 # --- Standard library ---
 from pathlib import Path
 from sqlite3 import Row
@@ -43,6 +43,7 @@ class DatabaseManager:
     async def connect(self) -> None:
         """Opens the aiosqlite connection to the database."""
         self.conn = await aiosqlite.connect(self.db_path)
+        self.conn.row_factory = aiosqlite.Row
 
     async def close(self) -> None:
         """Closes the aiosqlite connection cleanly."""
@@ -92,8 +93,14 @@ class DatabaseManager:
             AssertionError: If the database is not connected.
         """
         assert self.conn is not None, "Database is not connected, call connect() first."
+
+        if len(params) == 1 and isinstance(params[0], dict):
+            params = params[0]
+
         await self.conn.execute(self.get_query(query_name), params)
         await self.conn.commit()
+
+        logging.info("Query %s executed, with : %s", query_name, params)
 
     async def fetchone(self, query_name: str, *params) -> Row | None:
         """Executes a named SQL query and returns the first result row.
@@ -110,7 +117,9 @@ class DatabaseManager:
         """
         assert self.conn is not None, "Database is not connected, call connect() first."
         async with self.conn.execute(self.get_query(query_name), params) as cursor:
+            logging.info("Query %s executed, with : %s", query_name, params)
             return await cursor.fetchone()
+
 
     async def fetchall(self, query_name: str, *params) -> Iterable[Row]:
         """Executes a named SQL query and returns all result rows.
@@ -127,4 +136,5 @@ class DatabaseManager:
         """
         assert self.conn is not None, "Database is not connected, call connect() first."
         async with self.conn.execute(self.get_query(query_name), params) as cursor:
+            logging.info("Query %s executed, with : %s", query_name, params)
             return await cursor.fetchall()

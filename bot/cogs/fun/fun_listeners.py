@@ -18,7 +18,6 @@ import discord
 from discord.ext import commands
 
 # --- Internal ---
-from bot.cogs.fun import fun_config
 from bot.config import regex_config
 from bot.services.fun import fun_service, quote_service
 
@@ -64,7 +63,16 @@ class FunListeners(commands.Cog):
         Args:
             payload: The reaction event payload.
         """
-        if payload.emoji.name != fun_config.Quote.REACTION_FOR_QUOTE:
+        guild_settings = await self.bot.guilds_db.fetchone(
+            "fetch_one",
+            payload.guild_id
+        )
+
+        if payload.emoji.name != guild_settings["quote_reaction"]:
             return
 
-        await quote_service.quote_user_by_reaction(bot=self.bot, payload=payload)
+        await quote_service.quote_user_by_reaction(
+            bot=self.bot,
+            payload=payload,
+            db= self.bot.guilds_db
+        )

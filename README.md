@@ -2,7 +2,7 @@
     <h1>IrisBot</h1>
 </div>
 
-![Static Badge](https://img.shields.io/badge/bot_version-1.2.0-red)
+![Static Badge](https://img.shields.io/badge/bot_version-2.0.0-red)
 ![Static Badge](https://img.shields.io/badge/python%20version-3.13.13-blue)
 ![Discord.py](https://img.shields.io/badge/discord.py-2.7.1-5865F2)
 ![GitHub License](https://img.shields.io/github/license/hassanpacary/IrisBot)
@@ -12,8 +12,10 @@
 
 ## I. Introduction
 
-IrisBot is a bot developed for the WBZ Discord server, and is the mascot of our friends
+IrisBot is a bot developed by WBZ Center Discord guild, and is the mascot of our friends
 circle. Code is open source, you can use it if you wish !
+
+Iris is also open for all guilds, use it as you wish.
 
 ## II. How to install
 

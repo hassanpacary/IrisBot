@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS colors (
 INSERT INTO colors (user, color)
 VALUES (?, ?);
 
--- name: fetch_all
+-- name: fetch_one
 SELECT user,
        color
 FROM colors

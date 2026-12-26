@@ -100,7 +100,7 @@ async def display_profile(
         db: The level database manager instance.
         user: The Discord user whose profile will be displayed.
     """
-    user_db = await db.fetchall("fetch_all", user.id)
+    user_db = await db.fetchone("fetch_one", user.id)
 
     if not user_db:
         await interaction.response.send_message(
@@ -109,13 +109,7 @@ async def display_profile(
         )
         return
 
-    user_data = {
-        'xp': user_db[0][1],
-        'level': user_db[0][2],
-        'next_level': user_db[0][3],
-    }
-
-    card_bytes = await _create_user_card(user=user, user_data=user_data)
+    card_bytes = await _create_user_card(user=user, user_data=user_db)
     card_file = discord.File(fp=card_bytes, filename="card.png")
     await interaction.response.send_message(file=card_file)
 

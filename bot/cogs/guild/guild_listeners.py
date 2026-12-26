@@ -35,28 +35,40 @@ class GuildListeners(commands.Cog):
         self.bot = bot
 
     @commands.Cog.listener()
-    async def on_member_join(self, user: discord.User) -> None:
+    async def on_guild_join(self, guild: discord.Guild) -> None:
+        """Listen for the bot joining a new guild.
+
+        Registers the guild with default settings.
+
+        Args:
+            guild: The guild the bot just joined.
+        """
+        logging.info("Bot joined guild: %s (%s)", guild.name, guild.id)
+        await self.bot.guilds_db.execute("insert_guild", guild.id)
+
+    @commands.Cog.listener()
+    async def on_member_join(self, member: discord.Member) -> None:
         """Listen for user joins the server.
 
         Sends a welcome message when a new user joins the server.
 
         Args:
-            user: The discord User who joined the guild.
+            member: The guild member who joined the guild.
         """
-        logging.info("New user joined: %s", user.name)
-        await guild_service.welcome(bot=self.bot, user=user)
+        logging.info("New user joined: %s", member.name)
+        await guild_service.welcome(bot=self.bot, member=member, db=self.bot.guilds_db)
 
     @commands.Cog.listener()
-    async def on_member_remove(self, user: discord.User) -> None:
+    async def on_member_remove(self, member: discord.Member) -> None:
         """Listen for user leaves the server.
 
         Sends a goodbye message when a user leaves the server.
 
         Args:
-            user: The Discord user who left the guild.
+            member: The guild member who left the guild.
         """
-        logging.info("User left server: %s", user.name)
-        await guild_service.goodbye(bot=self.bot, user=user)
+        logging.info("User left server: %s", member.name)
+        await guild_service.goodbye(bot=self.bot, member=member, db=self.bot.guilds_db)
 
     @commands.Cog.listener()
     async def on_message_delete(self, message: discord.Message) -> None:
@@ -75,7 +87,9 @@ class GuildListeners(commands.Cog):
             message.channel,
             message.author.name,
         )
-        await guild_service.log_deleted_message(bot=self.bot, message=message)
+        await guild_service.log_deleted_message(
+            bot=self.bot, message=message, db=self.bot.guilds_db
+        )
 
     @commands.Cog.listener()
     async def on_message_edit(
@@ -103,4 +117,5 @@ class GuildListeners(commands.Cog):
             bot=self.bot,
             message_before=message_before,
             message_after=message_after,
+            db=self.bot.guilds_db
         )

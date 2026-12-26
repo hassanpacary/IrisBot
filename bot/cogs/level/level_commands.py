@@ -25,7 +25,6 @@ if TYPE_CHECKING:
     from bot.core import bot as b
 
 
-
 class LevelCommands(commands.Cog):
     """Cog containing level slash cogs.
 
@@ -58,5 +57,6 @@ class LevelCommands(commands.Cog):
         )
         await leaderboard_service.display_leaderboard(
             interaction=interaction,
-            db=self.bot.levels_db
+            level_db=self.bot.levels_db,
+            guild_db=self.bot.guilds_db,
         )

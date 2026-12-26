@@ -6,19 +6,37 @@ Strings with placeholders use `str.format` syntax.
 © by hassanpacary
 """
 
-# Quoi command executed successfully.
-SUGGESTION_SEND = "Suggestion notée. Pas sûr que je la prenne prenne en compte."
+# Suggestion command executed successfully.
+SUGGESTION_SEND = (
+    "Suggestion notée et envoyée ! Par contre je ne te promet pas de la "
+    "prendre en compte."
+)
 
 
 class Informations:
-    """Strings used by the information feature."""
+    """Strings used by the information embed feature."""
 
-    # Embed information
-    AUTHOR = "Informations pas très utiles"
-    TITLE = "Iris"
-    DESCRIPTION = ("Iris est un bot discord qui sert à tout et a rien à la fois. "
-                   "Vous pouvez retrouver son code source sur son repo github. "
-                   "Libre à vous d'en faire ce que vous voulez, c'est gratuit... "
-                   "et vous n'êtes pourtant pas le produit.\n")
+    AUTHOR = "Iris informations"
+    TITLE = "『 Iris 』"
+    DESCRIPTION = (
+        "Bot discord utilitaire. `/setup` pour configurer votre Guilde.\n"
+        "\n"
+        "―――――――――――――――――――――\n"
+        "\n"
+        "-# Vous retrouverez son code source sur le repo github joint. Libre à vous "
+        "d'en faire ce que vous voulez, c'est gratuit... et pourtant vous n'êtes pas "
+        "le produit.\n"
+        "\n"
+        "―――――――――――――――――――――"
+    )
     LIBELLE_GITHUB = "Github"
     LIBELLE_VERSION = "Version"
+
+class ModalFactory:
+    """Strings used by the modal factory."""
+
+    COMPONENT_PLACEHOLDER = "Valeur comprise entre {min} et {max}"
+    COMPONENT_INT_ERROR = (
+        "{field} doit être comprit entre {min} et {max} ! "
+        "... Gros nul"
+    )

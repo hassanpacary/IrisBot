@@ -130,30 +130,19 @@ async def get_channel_by_ctx(
     return channel
 
 
-def get_guild_icon(
-        bot: commands.Bot | None = None,
-        guild: discord.Guild | None = None,
-) -> str:
+def get_guild_icon(guild: discord.Guild | None = None,) -> str:
     """Returns the guild icon URL, or MISSING if unavailable.
 
     Args:
-        bot: The Discord bot instance.
         guild: The Discord guild instance.
 
     Returns:
         The guild icon URL as a string, or MISSING.
     """
-    if bot is not None:
-        guild = bot.guilds[0]
-        icon = getattr(guild, "icon", None)
-        return str(getattr(icon, "url", MISSING)) if icon else MISSING
-
     icon = getattr(guild, "icon", None)
     return str(getattr(icon, "url", MISSING)) if icon else MISSING
 
-def get_guild_name(
-        guild: discord.Guild,
-) -> str:
+def get_guild_name(guild: discord.Guild,) -> str:
     """Returns the guild name, or empty string if unavailable.
 
     Args:

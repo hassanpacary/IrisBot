@@ -12,7 +12,6 @@ import logging
 import discord
 
 # --- Internal ---
-from bot.cogs.level import level_config
 from bot.services.level import leaderboard_view
 from bot.utils import db_manager
 
@@ -32,26 +31,35 @@ def _paginate(data: list, page_size: int) -> list[list]:
 
 async def display_leaderboard(
         interaction: discord.Interaction,
-        db: db_manager.DatabaseManager,
+        level_db: db_manager.DatabaseManager,
+        guild_db: db_manager.DatabaseManager,
 ) -> None:
     """Displays a paginated leaderboard embed with navigation buttons.
 
     Args:
         interaction: The Discord interaction context.
-        db: The database manager instance.
+        level_db: The database manager for level data.
+        guild_db: The database manager for retrieve guild settings.
     """
-    leaderboard_data = await db.fetchall("fetch_leaderboard")
+    guild_settings = await guild_db.fetchone(
+        "fetch_one",
+        interaction.guild_id
+    )
+    if guild_settings is None:
+        return
+
+    leaderboard_data = await level_db.fetchall("fetch_leaderboard")
 
     pages = _paginate(
         data=list(leaderboard_data),
-        page_size=level_config.Leaderboard.LEADERBOARD_PAGE_SIZE
+        page_size=guild_settings["leaderboard_page_size"],
     )
     view = leaderboard_view.LeaderboardView(
         ctx=interaction,
         pages=pages,
         author=interaction.user,
     )
-    embed = await view.get_embed()
+    embed = await view.build_embed()
 
     await interaction.response.send_message(embed=embed, view=view)
 

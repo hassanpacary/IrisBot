@@ -23,6 +23,7 @@ class Bot(commands.Bot):
 
     def __init__(self) -> None:
         self.colors_db = db_manager.DatabaseManager("colors.db")
+        self.guilds_db = db_manager.DatabaseManager("guilds.db")
         self.levels_db = db_manager.DatabaseManager("levels.db")
 
         super().__init__(

@@ -82,7 +82,8 @@ class FunCommands(commands.Cog):
         await quote_service.quote_user_by_screenshot(
             interaction=interaction,
             screen=screen,
-            quoted_user=target_user
+            quoted_user=target_user,
+            db=self.bot.guilds_db
         )
 
     @app_commands.command(

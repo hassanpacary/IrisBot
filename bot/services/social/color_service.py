@@ -14,16 +14,17 @@ from typing import cast
 import discord
 
 # --- Internal ---
-from bot.cogs.social import social_config, social_strings
+from bot.cogs.social import social_strings
 from bot.config import regex_config
 from bot.utils import db_manager
 
 
 async def _create_color_role(
         interaction: discord.Interaction,
-        db: db_manager.DatabaseManager,
         role_name: str,
         hex_value: str,
+        color_db: db_manager.DatabaseManager,
+        guild_db: db_manager.DatabaseManager,
 ) -> None:
     """Creates and assigns a custom color role to the user.
 
@@ -32,14 +33,23 @@ async def _create_color_role(
 
     Args:
         interaction: The Discord interaction context.
-        db: The color database manager instance.
         role_name: The name of the role to create.
         hex_value: The hex color value (with or without leading '#').
+        color_db: The color database manager for color data.
+        guild_db: The guild database manager for retrieve guild settings.
 
     Raises:
         ValueError: If no ctx guild was found for the interaction.
         ValueError: If no ctx member was found for the interaction.
     """
+    guild_settings = await guild_db.fetchone(
+        "fetch_one",
+        interaction.guild_id
+    )
+
+    if guild_settings is None:
+        return
+
     guild = interaction.guild
     member = cast(discord.Member, interaction.user)
     color = (
@@ -56,30 +66,18 @@ async def _create_color_role(
 
     created_role = await guild.create_role(name=role_name, color=color)
 
-    position_role = guild.get_role(
-        social_config.Color.COLOR_ROLE_ID_POSITION,
+    await guild.edit_role_positions(
+        positions={created_role: guild_settings["color_position"] - 1}
     )
-    if position_role is not None:
-        await guild.edit_role_positions(
-            positions={created_role: position_role.position - 1}
-        )
 
-    color_db = await db.fetchall("fetch_all", member.id)
-    if not color_db:
-        await db.execute(
-            "insert_color",
-            member.id,
-            created_role.id,
-        )
+    color_data = await color_db.fetchone("fetch_one", member.id)
+    if not color_data:
+        await color_db.execute("insert_color",member.id, created_role.id)
     else:
-        old_role = guild.get_role(color_db[0][1])
+        old_role = guild.get_role(color_data["color"])
         if old_role is not None:
             await old_role.delete(reason=social_strings.Color.DELETE_REASON)
-        await db.execute(
-            "update_color",
-            created_role.id,
-            member.id,
-        )
+        await color_db.execute("update_color", created_role.id, member.id)
 
     await member.add_roles(
         created_role,
@@ -98,27 +96,41 @@ async def _create_color_role(
     )
 
 
-async def check_ability_of_use_color_command(
+async def check_ability_of_use_color_command(   # pylint: disable=too-many-arguments, too-many-positional-arguments
         interaction: discord.Interaction,
-        color_db: db_manager.DatabaseManager,
         level_db: db_manager.DatabaseManager,
         role_name: str,
         hex_value: str,
+        color_db: db_manager.DatabaseManager,
+        guild_db: db_manager.DatabaseManager
 ) -> None:
     """Checks the user's level and validates the hex value,
     if all conditions are met call _create_color_role functions.
 
     Args:
         interaction: The Discord interaction context.
-        color_db: The color database manager instance.
         level_db: The level database manager instance.
         role_name: The name of the color role to create.
         hex_value: The hex color value (with or without leading '#').
+        color_db: The color database manager for color data.
+        guild_db: The database manager for retrieve guild settings.
     """
-    user_db = await level_db.fetchall("fetch_all", interaction.user.id)
-    user_level = user_db[0][2] if user_db else 0
+    guild_settings = await guild_db.fetchone(
+        "fetch_one",
+        interaction.guild_id
+    )
 
-    if user_level < social_config.Color.LEVEL_FOR_USE_COLOR_COMMAND:
+    if guild_settings is None:
+        return
+
+    user_db = await level_db.fetchone(
+        "fetch_one",
+        interaction.user.id
+    )
+    user_level = user_db["level"] if user_db else 0
+
+
+    if user_level < guild_settings["color_min_level"]:
         await interaction.response.send_message(
             content=social_strings.Color.LEVEL_NOT_REACHED,
             ephemeral=True,
@@ -134,7 +146,8 @@ async def check_ability_of_use_color_command(
 
     await _create_color_role(
         interaction=interaction,
-        db=color_db,
         role_name=role_name,
         hex_value=hex_value,
+        color_db=color_db,
+        guild_db=guild_db,
     )

@@ -28,7 +28,6 @@ class LeaderboardView(View):
         author: The user who triggered the leaderboard command.
         current_page: The current page when enter on the leaderboard.
     """
-
     def __init__(
             self,
             ctx: discord.Interaction,
@@ -40,6 +39,8 @@ class LeaderboardView(View):
         self.pages = pages
         self.author = author
         self.current_page: int = 0
+        self._update_buttons()
+
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         """Prevents other members from interacting with the buttons.
@@ -58,14 +59,15 @@ class LeaderboardView(View):
             return False
         return True
 
-    async def get_embed(self) -> discord.Embed:
+
+    async def build_embed(self) -> discord.Embed:
         """Builds the embed for the current page.
 
         Returns:
             A fully constructed discord.Embed for the current leaderboard page.
         """
         guild = cast(discord.Guild, self.ctx.guild)
-        title = level_strings.Leaderboard.TITLE.format(
+        description = "-# " + level_strings.Leaderboard.DESCRIPTION.format(
             current_page=self.current_page + 1,
             pages=len(self.pages),
         )
@@ -97,12 +99,23 @@ class LeaderboardView(View):
 
         return await discord_utils.create_discord_embed(
             color=discord.Color(int(colors_config.ORANGE, 16)),
-            title=title,
-            author=discord_utils.get_guild_name(guild=guild),
-            icon=discord_utils.get_guild_icon(guild=guild),
+            title=level_strings.Leaderboard.TITLE,
+            description=description,
+            author=self.author.display_name,
+            icon=self.author.display_avatar.url,
             fields=fields,
             fields_is_inline=False,
+            thumbnail_url=discord_utils.get_guild_icon(guild=guild),
+            footer_text=level_strings.Leaderboard.DESCRIPTION.format(
+                current_page=self.current_page + 1,
+                pages=len(self.pages),
+            )
         )
+
+    def _update_buttons(self) -> None:
+        """Disable navigation buttons that would go past the first or last page."""
+        self._previous.disabled = self.current_page == 0
+        self._next.disabled = self.current_page >= len(self.pages) - 1
 
     async def _update_message(self, interaction: discord.Interaction) -> None:
         """Updates the message with the current page embed.
@@ -110,12 +123,15 @@ class LeaderboardView(View):
         Args:
             interaction: The button interaction that triggered the update.
         """
-        leaderboard = await self.get_embed()
+        self._update_buttons()
+        leaderboard = await self.build_embed()
         await interaction.response.edit_message(embed=leaderboard, view=self)
+
 
     @button(
         label=level_strings.Leaderboard.BUTTON_PREVIOUS,
         style=discord.ButtonStyle.blurple,
+        emoji="◀️"
     )
     async def _previous(
             self: "LeaderboardView",
@@ -132,9 +148,11 @@ class LeaderboardView(View):
             self.current_page -= 1
             await self._update_message(interaction)
 
+
     @button(
         label=level_strings.Leaderboard.BUTTON_NEXT,
         style=discord.ButtonStyle.blurple,
+        emoji="▶️"
     )
     async def _next(
             self: "LeaderboardView",

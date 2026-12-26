@@ -20,8 +20,9 @@ from discord.utils import MISSING
 
 # --- Internal ---
 from bot.cogs.fun import fun_strings
-from bot.config import bot_config, colors_config
+from bot.config import colors_config
 from bot.utils import discord_utils
+from bot.utils import db_manager
 
 if TYPE_CHECKING:
     from bot.core import bot as b
@@ -73,16 +74,25 @@ async def _build_message_embed(
 async def quote_user_by_context(
         interaction: discord.Interaction,
         message: discord.Message,
+        db: db_manager.DatabaseManager
 ) -> None:
     """Quotes a message via the right-click context menu.
 
     Args:
         interaction: The Discord interaction context.
         message: The target message to quote.
+        db: The database manager for retrieve guild settings.
     """
+    guild_settings = await db.fetchone(
+        "fetch_one", interaction.guild_id
+    )
+
+    if guild_settings is None or guild_settings["ch_quotes"] == -1:
+        return
+
     channel = await discord_utils.get_channel_by_ctx(
         ctx=interaction,
-        channel_id=bot_config.ChannelsId.QUOTES,
+        channel_id=guild_settings["ch_quotes"],
     )
 
     embed = await _build_message_embed(
@@ -108,6 +118,7 @@ async def quote_user_by_screenshot(
         interaction: discord.Interaction,
         screen: discord.Attachment,
         quoted_user: discord.User,
+        db: db_manager.DatabaseManager
 ) -> None:
     """Quotes a message via a screenshot attachment.
 
@@ -115,10 +126,19 @@ async def quote_user_by_screenshot(
         interaction: The Discord interaction context.
         screen: The screenshot attachment to quote.
         quoted_user: The quoted user.
+        db: The database manager for retrieve guild settings.
     """
+    guild_settings = await db.fetchone(
+        "fetch_one",
+        interaction.guild_id
+    )
+
+    if guild_settings is None or guild_settings["ch_quotes"] == -1:
+        return
+
     channel = await discord_utils.get_channel_by_ctx(
         ctx=interaction,
-        channel_id=bot_config.ChannelsId.QUOTES,
+        channel_id=guild_settings["ch_quotes"],
     )
 
     embed = await _build_message_embed(
@@ -141,12 +161,14 @@ async def quote_user_by_screenshot(
 async def quote_user_by_reaction(
         bot: b.Bot,
         payload: discord.RawReactionActionEvent,
+        db: db_manager.DatabaseManager
 ) -> None:
     """Quotes a message by configured reaction emoji is added at message.
 
     Args:
         bot: The Discord bot instance.
         payload: The raw reaction event payload.
+        db: The database manager for retrieve guild settings.
 
     Raises:
         ValueError: If no member who react to the post was found.
@@ -156,9 +178,18 @@ async def quote_user_by_reaction(
         channel_id=payload.channel_id,
     )
     message = await message_channel.fetch_message(payload.message_id)
+
+    guild_settings = await db.fetchone(
+        "fetch_one",
+        payload.guild_id
+    )
+
+    if guild_settings is None or guild_settings["ch_quotes"] == -1:
+        return
+
     quote_channel = await discord_utils.get_channel_by_ctx(
         ctx=bot,
-        channel_id=bot_config.ChannelsId.QUOTES,
+        channel_id=guild_settings["ch_quotes"],
     )
 
     member = payload.member

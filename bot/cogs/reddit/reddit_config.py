@@ -11,6 +11,6 @@ class Waf:
 
     NAME = "waf"
     DESCRIPTION = (
-        "Répond en envoyant un meilleur embed pour le post reddit, "
-        "suivis par les différents médias du post"
+        "Répond en envoyant un meilleur embed pour le post reddit, suivis par les "
+        "différents médias du post"
     )

@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS levels (
 INSERT INTO levels (user)
 VALUES (?);
 
--- name: fetch_all
+-- name: fetch_one
 SELECT user,
        xp,
        level,

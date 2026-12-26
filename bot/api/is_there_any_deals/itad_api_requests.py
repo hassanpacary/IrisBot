@@ -18,23 +18,26 @@ import logging
 import aiohttp
 
 # --- Internal ---
-from bot.cogs.guild import guild_config
 from bot.core import environment
 
 # --- Constants ---
 _ITAD_API_URL: str = "https://api.isthereanydeal.com/deals/v2"
 
 
-async def _fetch_raw_deals() -> dict:
+async def _fetch_raw_deals(country: str, api_filter: str) -> dict:
     """Fetches raw deals data from the ITAD API.
+
+    Args:
+         country: The country to use for deals.
+         api_filter: The filter to use for deals.
 
     Returns:
         The raw API response as a dict, or an empty dict on failure.
     """
     params = {
         "key": environment.get_env_var("ITAD_API_KEY"),
-        "country": guild_config.Itad.COUNTRY,
-        "filter": guild_config.Itad.PARAMS,
+        "country": country,
+        "filter": api_filter,
     }
 
     try:
@@ -67,7 +70,7 @@ async def _resolve_deal_url(url: str) -> str:
 # --- Exposed functions ---
 
 
-async def fetch_deals() -> list[dict]:
+async def fetch_deals(country: str, api_filter: str) -> list[dict]:
     """Fetches current deals from ITAD and normalizes them into a flat list.
 
     Calls the ITAD API with the configured filters and maps each raw
@@ -76,11 +79,15 @@ async def fetch_deals() -> list[dict]:
     The shop URL field call _resolve_deal_url for get the final redirect
     destination url, the direct shop URL and not the deal URL, to bypass trackers.
 
+    Args:
+        country: The country to use for deals.
+        api_filter: The filter to use for deals.
+
     Returns:
         A list of normalized deal dicts, or an empty list if the API returns no data.
     """
 
-    data = await _fetch_raw_deals()
+    data = await _fetch_raw_deals(country=country, api_filter=api_filter)
 
     return [
         {
