@@ -183,20 +183,6 @@ class SetupView(View):
             interaction,
             title=guild_strings.Setup.Modal.QUOTE_TITLE,
             fields={
-                "quote_reset_day": (
-                    guild_strings.Setup.Modal.QUOTE_RESET_DAY_LABEL,
-                    self.settings["quote_reset_day"],
-                    1,
-                    31,
-                    int,
-                ),
-                "quote_reset_hours": (
-                    guild_strings.Setup.Modal.QUOTE_RESET_HOURS_LABEL,
-                    self.settings["quote_reset_hours"],
-                    0,
-                    23,
-                    int,
-                ),
                 "quote_reaction": (
                     guild_strings.Setup.Modal.QUOTE_REACTION_LABEL,
                     self.settings["quote_reaction"],
