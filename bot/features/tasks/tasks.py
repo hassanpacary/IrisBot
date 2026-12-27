@@ -12,9 +12,10 @@ from __future__ import annotations
 # --- Standard library ---
 import logging
 from typing import TYPE_CHECKING
+from datetime import time, timezone, datetime
 
 # --- Third-party ---
-from datetime import time, timezone, datetime
+import discord
 from discord.ext import tasks
 
 # --- Internal ---
@@ -50,8 +51,11 @@ class TasksScheduler:
         Checks videos games stores for discounted prices
         and sends them in a Discord channel.
         """
-        await deals_service.check_deals(bot=self.bot, db=self.bot.guilds_db)
-        logging.info("Videos games deals checked whis IsThereAnyDeals API.")
+        try:
+            await deals_service.check_deals(bot=self.bot, db=self.bot.guilds_db)
+            logging.info("Videos games deals checked whis IsThereAnyDeals API.")
+        except (KeyError, TypeError, discord.HTTPException):
+            logging.error("check_deals_task failed.")
 
     @tasks.loop(
         time=time(

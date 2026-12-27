@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS guilds (
     quote_role INTEGER DEFAULT -1,
     purge_amount INTEGER DEFAULT 25,
     itad_country VARCHAR(2) DEFAULT 'FR',
-    itad_filter VARCHAR(255) DEFAULT 'N4IgxgrgLiBcoFsCWA7OBmdAaECCGAHnAIwAMpAvjgGYA2eA5nCAHIg5QCeADgKZwBtYlnQBdHAGcovPAgAKvAE5g4iVHADspHPiKwylHbyh4AqhKWrc62Fp2ES5KiAkALAPbcJg9AFYRGlgAbMLEQaIUQA;sort:-time',
+    itad_filter VARCHAR(255) DEFAULT 'N4IgxgrgLiBcoFsCWA7OBmdAaECCGAHnAIwAMpAvjgGYA2eA5nCAHIg5QCeADgKZwBtYgF0cAZyi88CAAq8ATmDiJUcABykc+IrDKVxk6QGEA9hBQx4uVbvKbchOCgi1aVEGIAWJ7mMHoAVix0AHYsADZiLGJw4QogA;sort:-time',
     xp_random INTEGER DEFAULT 5,
     xp_multiplier INTEGER DEFAULT 25,
     leaderboard_page_size INTEGER DEFAULT 10,

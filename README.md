@@ -2,7 +2,7 @@
     <h1>IrisBot</h1>
 </div>
 
-![Static Badge](https://img.shields.io/badge/bot_version-2.0.2-red)
+![Static Badge](https://img.shields.io/badge/bot_version-2.0.3-red)
 ![Static Badge](https://img.shields.io/badge/python%20version-3.13.13-blue)
 ![Discord.py](https://img.shields.io/badge/discord.py-2.7.1-5865F2)
 ![GitHub License](https://img.shields.io/github/license/hassanpacary/IrisBot)

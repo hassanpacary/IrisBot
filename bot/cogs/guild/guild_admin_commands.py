@@ -67,7 +67,7 @@ class GuildAdminCommands(commands.Cog):
 
     @app_commands.command(
         name=guild_config.AdminCommands.Setup.NAME,
-        description=guild_config.AdminCommands.Setup.NAME,
+        description=guild_config.AdminCommands.Setup.DESCRIPTION,
     )
     @app_commands.allowed_contexts(guilds=True, dms=False, private_channels=False)
     async def setup_command(self, interaction: discord.Interaction) -> None:

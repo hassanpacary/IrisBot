@@ -89,6 +89,8 @@ async def fetch_deals(country: str, api_filter: str) -> list[dict]:
 
     data = await _fetch_raw_deals(country=country, api_filter=api_filter)
 
+
+
     return [
         {
             "id": deal["id"],
@@ -100,7 +102,7 @@ async def fetch_deals(country: str, api_filter: str) -> list[dict]:
                 "new_price": deal["deal"]["price"]["amount"],
                 "old_price": deal["deal"]["regular"]["amount"],
                 "pourcent": deal["deal"]["cut"],
-                "historyLow": deal["deal"]["storeLow"]["amount"],
+                "historyLow": (deal["deal"].get("storeLow") or {}).get("amount"),
                 "limit_date": deal["deal"]["expiry"],
                 "url": await _resolve_deal_url(deal["deal"]["url"]),
             },
